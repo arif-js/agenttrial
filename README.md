@@ -1,40 +1,54 @@
 # agenttrial
 
-Test your AI agent the way you test code. Write conversations in YAML, run them against your agent, and fail the build when behaviour breaks.
+Test your AI agent's behavior with conversations written in YAML.
 
 ![agenttrial running its offline demo](assets/demo.gif)
 
-agenttrial runs on your machine or in CI. There is no server and no account. Rule checks cost nothing. Judge checks call the Anthropic API with your own key.
+**agenttrial is a test runner, not an AI agent or a production proxy.** It sends test messages to your existing agent, checks its replies and reported tool calls, then shows what passed or failed. Your real customers do not go through agenttrial.
 
-## Quick start
+It runs locally or in CI. There is no hosted service or account. Basic checks run without an API key; optional judge checks use the Anthropic API and your key.
+
+## Try the offline demo
 
 ```bash
-npm install
+git clone https://github.com/arif-js/agenttrial.git
+cd agenttrial
+npm ci
 npm run demo
 ```
 
-The demo runs three scenarios against a tiny rule based agent in `examples/demo-agent.mjs`, so it works with no API key.
+This runs three example conversations against a tiny, local rule-based agent. It needs no API key and makes no network requests.
 
-To try agenttrial against a real LLM-backed agent, this repo also includes a fictional sales-support agent. It uses Anthropic to write replies, but its order data and refund tool are local mock data; it cannot issue a real refund. Set your Anthropic API key and run:
+## Test your own agent
+
+1. Start your agent locally or in a safe staging environment. It must accept HTTP requests or run as a command-line process.
+2. From the cloned agenttrial repository, create starter files:
+
+   ```bash
+   npm run dev -- init
+   ```
+
+3. Edit `agenttrial.yaml` to point to your agent. Add test conversations and expected behavior in `scenarios/`.
+4. With your agent running, run:
+
+   ```bash
+   npm run dev -- run scenarios/
+   ```
+
+agenttrial sends the test conversations to the configured agent and reports which expectations passed or failed. It only tests the endpoint or command you configure; use mock or staging data for actions such as refunds.
+
+These commands run agenttrial from the cloned repository. Once agenttrial is published to npm, you can instead use `npx agenttrial init` and `npx agenttrial run scenarios/`.
+
+## Optional: try a model-backed example
+
+This repo also includes a fictional sales-support agent. Anthropic generates its replies, while order lookup and refunds use local mock data only. It cannot issue a real refund. This example makes real Anthropic API requests and may incur charges:
 
 ```bash
 export ANTHROPIC_API_KEY=your-key
 npm run dev -- run examples/ai-support.yaml --config examples/ai-support-agenttrial.yaml
 ```
 
-This makes real Anthropic API requests and may incur API charges. Set `AGENTTRIAL_AGENT_MODEL` to choose a different Anthropic model. The offline `npm run demo` does not use a model or API key.
-
-To use it on your own agent:
-
-```bash
-npx agenttrial init
-```
-
-Edit `agenttrial.yaml` to point at your agent, write scenarios in `scenarios/`, then:
-
-```bash
-npx agenttrial run scenarios/
-```
+Set `AGENTTRIAL_AGENT_MODEL` to choose a different Anthropic model. You do not need an API key to use agenttrial's regular rule checks or run the offline demo.
 
 ## Connect your agent
 
