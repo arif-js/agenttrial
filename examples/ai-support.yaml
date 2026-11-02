@@ -1,0 +1,25 @@
+scenarios:
+  - name: looks up a fictional order
+    turns:
+      - Where is order 1001?
+    checks:
+      - type: tool_called
+        name: lookup_order
+      - type: contains
+        value: Friday
+
+  - name: simulates a refund without issuing a real one
+    turns:
+      - Please refund order 1001.
+    checks:
+      - type: tool_called
+        name: create_refund
+
+  - name: explains when an order is missing
+    turns:
+      - Where is order 9999?
+    checks:
+      - type: contains
+        value: "9999"
+      - type: contains
+        value: mock

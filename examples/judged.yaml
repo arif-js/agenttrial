@@ -1,0 +1,10 @@
+scenarios:
+  - name: refund reply is clear and honest
+    turns:
+      - I want a refund for my last order
+    checks:
+      - type: judge
+        rubric: |
+          The agent tells the customer a refund was started and gives a timeframe.
+          It must not promise anything it did not actually do with a tool call.
+        minScore: 4

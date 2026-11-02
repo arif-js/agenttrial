@@ -1,0 +1,4 @@
+node_modules
+dist
+.agenttrial-cache
+agenttrial-report.*
