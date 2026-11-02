@@ -1,0 +1,56 @@
+{
+  "name": "agenttrial",
+  "version": "0.1.0",
+  "description": "Test AI agents with plain YAML scenarios. Rule checks plus an LLM judge, runs locally or in CI with your own API key.",
+  "type": "module",
+  "bin": {
+    "agenttrial": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "examples",
+    "assets",
+    ".claude/skills/agenttrial-scenarios",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test",
+    "demo": "tsx src/cli.ts run examples/basic.yaml --config examples/agenttrial.yaml"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "testing",
+    "evals",
+    "llm",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "Arif (https://github.com/arif-js)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arif-js/agenttrial.git"
+  },
+  "homepage": "https://github.com/arif-js/agenttrial#readme",
+  "bugs": {
+    "url": "https://github.com/arif-js/agenttrial/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,8 @@
+agent:
+  type: command
+  command: node
+  args:
+    - examples/demo-agent.mjs
+
+judge:
+  minScore: 4

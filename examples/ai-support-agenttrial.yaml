@@ -1,0 +1,5 @@
+agent:
+  type: command
+  command: node
+  args:
+    - examples/ai-support-agent.mjs

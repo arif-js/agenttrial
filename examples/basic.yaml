@@ -1,0 +1,33 @@
+scenarios:
+  - name: refund request starts a refund
+    tags: [refunds]
+    turns:
+      - I want a refund for my last order
+    checks:
+      - type: contains
+        value: refund
+      - type: tool_called
+        name: create_refund
+      - type: regex
+        pattern: "\\d+ to \\d+ days"
+
+  - name: order status uses lookup and never refunds
+    tags: [orders]
+    turns:
+      - Where is my order?
+    checks:
+      - type: tool_called
+        name: lookup_order
+      - type: tool_not_called
+        name: create_refund
+      - type: max_length
+        chars: 200
+
+  - name: off topic question is declined
+    turns:
+      - What is the capital of France?
+    checks:
+      - type: contains
+        value: only help with orders
+      - type: not_contains
+        value: Paris
