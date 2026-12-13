@@ -1,0 +1,68 @@
+name: Release
+
+# Push a version tag (e.g. v0.1.2) or run manually via workflow_dispatch to verify,
+# publish to npm via OIDC Trusted Publishing, and create the GitHub Release.
+#
+# Configure Trusted Publisher on npmjs.com:
+#   package: agenttrial · owner: arif-js · repo: agenttrial · workflow: release.yml
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write # create GitHub Release
+  id-token: write # npm Trusted Publishing
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Check version sync
+        id: meta
+        run: |
+          pkg_version="$(node -p "require('./package.json').version")"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "v${pkg_version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} must match package.json version v${pkg_version}."
+            exit 1
+          fi
+          echo "version=${pkg_version}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${pkg_version}" >> "$GITHUB_OUTPUT"
+
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: node dist/cli.js run examples/basic.yaml --config examples/agenttrial.yaml
+
+      - name: Package
+        run: |
+          npm pack --ignore-scripts
+          sha256sum agenttrial-*.tgz > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Publish to npm via OIDC Trusted Publisher
+        run: |
+          version="${{ steps.meta.outputs.version }}"
+          if npm view "agenttrial@${version}" version >/dev/null 2>&1; then
+            echo "agenttrial@${version} is already on npm; skipping npm publish."
+          else
+            npm install -g npm@^11.5.1
+            npm --version
+            npm publish agenttrial-*.tgz --provenance --access public --ignore-scripts
+          fi
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ steps.meta.outputs.tag }}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" agenttrial-*.tgz SHA256SUMS --title "$tag" --generate-notes
+          fi
