@@ -43,11 +43,13 @@ Example: a `tool_args` check that matches the arguments of a tool call.
 
 ## Prepare a release
 
-1. Make sure the working tree is clean and `npm test` passes.
-2. Update the version in `package.json` using semantic versioning. A new check type or flag is a minor bump, a fix is a patch, a breaking change to YAML or exit codes is a major bump.
-3. Move finished roadmap items out of the README roadmap.
-4. Run `npm run build` and `npm pack --dry-run` and confirm the package contains `dist`, `examples`, `README.md` and `LICENSE` and nothing else.
-5. Tell the maintainer the exact version and let them run `npm publish`. Do not publish yourself.
+
+1. Ask the maintainer first before bumping a version, tagging, or pushing.
+2. Make sure the working tree is clean and `npm run build && npm test && npm run demo` pass.
+3. Update `package.json` + `package-lock.json` using semantic versioning (`npm version X.Y.Z --no-git-tag-version`).
+4. Move finished roadmap items out of the README roadmap.
+5. Run `npm pack --dry-run` and confirm the package contains `dist`, `examples`, `assets`, `.claude/skills/agenttrial-scenarios`, `README.md`, and `LICENSE`.
+6. Commit to `main` and push a matching `vX.Y.Z` tag (`git tag vX.Y.Z && git push origin main --tags`) so `.github/workflows/release.yml` publishes via npm OIDC Trusted Publishing and creates the GitHub Release. Never run `npm publish` locally.
 
 ## Checklist before finishing any change
 
