@@ -35,6 +35,10 @@ _Last updated: 2026-12-23 by Claude (Claude Code)_
 
 ## Session log
 
+### 2026-12-23 · Claude (Claude Code) · Security dependency updates
+- Changed: Merges Dependabot PR #2. Updates vite.
+- Verified: typecheck, build and all tests pass; `npm audit` reports 0 vulnerabilities. No version bump: only dev tools changed.
+
 ### 2026-12-23 · Claude (Claude Code) · Release skill sync
 - Changed: synced the `release-mcp-package` skill from the workspace master. The Glama step now says to check the build steps for a fixed npm version. Updated the GitHub description and topics.
 - Changed: added the missing GitHub Release `v0.1.0` from the commit npm recorded for it.
