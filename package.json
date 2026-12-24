@@ -1,6 +1,6 @@
 {
   "name": "agenttrial",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Test AI agents with plain YAML scenarios. Rule checks plus an LLM judge, runs locally or in CI with your own API key.",
   "type": "module",
   "bin": {
