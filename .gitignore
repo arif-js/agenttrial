@@ -2,3 +2,8 @@ node_modules
 dist
 .agenttrial-cache
 agenttrial-report.*
+
+# Private maintainer notes, never committed
+/STATUS.md
+/.agents/skills/release-mcp-package/
+/.claude/skills/release-mcp-package

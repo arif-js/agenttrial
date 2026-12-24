@@ -43,6 +43,7 @@ Example: a `tool_args` check that matches the arguments of a tool call.
 
 ## Prepare a release
 
+Releases publish from GitHub Actions:
 
 1. Ask the maintainer first before bumping a version, tagging, or pushing.
 2. Make sure the working tree is clean and `npm run build && npm test && npm run demo` pass.
